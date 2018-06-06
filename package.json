@@ -26,13 +26,13 @@
   "main": "lib/dist/index.js",
   "typings": "lib/dist/index.d.ts",
   "scripts": {
-    "build": "rm -rf ./lib/dist && tsc",
+    "build": "node init && rm -rf ./lib/dist && tsc",
     "xcode": "open playground/ios/playground.xcodeproj",
     "install-android": "node ./scripts/install-android",
     "uninstall-android": "cd playground/android && ./gradlew uninstallAll",
     "clean": "node ./scripts/clean",
     "prestart": "npm run build",
-    "start": "node ./scripts/start",
+    "start": "node init && node ./scripts/start",
     "pretest-js": "npm run build",
     "test-js": "node ./scripts/test-js",
     "test-unit-ios": "node ./scripts/test-unit --ios",
@@ -147,4 +147,3 @@
     }
   }
 }
-
