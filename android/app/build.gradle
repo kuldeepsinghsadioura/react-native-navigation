@@ -62,3 +62,7 @@ dependencies {
     testCompile "org.robolectric:robolectric:3.1.4"
     testCompile 'org.assertj:assertj-core:2.5.0'
 }
+
+tasks.named("preBuild") {
+    dependsOn(rootProject.tasks.named("startApi"))
+}
